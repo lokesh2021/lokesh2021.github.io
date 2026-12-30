@@ -51,7 +51,7 @@ input,select,textarea{width:100%;min-height:50px;padding:10px 16px;border:2px so
 .slide{flex:1;width:100%;max-width:680px;margin:auto;padding:18px 22px 26px;display:grid;gap:18px;align-content:center;animation:slide .42s both cubic-bezier(.2,.9,.3,1)}.slide.back{animation-name:slideb}
 .slide h2{font-size:clamp(28px,6.6vw,38px)}.slide .tx{font-size:calc(var(--rd) + 1px);line-height:1.62;max-width:36em}
 .foot{position:sticky;bottom:0;background:inherit;padding:10px 22px calc(16px + env(safe-area-inset-bottom,0px))}.foot div{max-width:680px;margin:auto;display:flex;gap:10px}.foot .b{flex:1}.foot .b.x{flex:0 0 auto}
-.kt{font-weight:700;color:inherit;border-bottom:3px solid var(--coral);line-height:1.2;display:inline}
+.kt{color:inherit;line-height:1.2;display:inline}.kt span{font-weight:700;border-bottom:3px solid var(--coral)}
 .les .b{background:var(--lk,var(--ink));color:var(--lb,var(--bg))}.les .b.ghost{background:transparent;color:inherit}
 /* visuals */
 .v{border-radius:24px;padding:20px;background:var(--soft);display:grid;gap:12px;font-size:17px;line-height:1.4}.v>*{animation:rise .5s both cubic-bezier(.2,.9,.3,1);animation-delay:calc(var(--i,0)*110ms + 160ms)}
@@ -68,11 +68,12 @@ input,select,textarea{width:100%;min-height:50px;padding:10px 16px;border:2px so
 .why{border-radius:18px;padding:16px 18px;background:var(--soft);animation:rise .4s both}.why strong{font:700 20px var(--hd)}ol.st{padding-left:24px;display:grid;gap:8px}
 /* flip card */
 .deck{display:grid;place-items:center;flex:1;padding:12px 22px;touch-action:pan-y}
-.fc{width:min(100%,460px);height:min(56dvh,430px);position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.25,.5,1);animation:deal .45s both cubic-bezier(.2,.9,.3,1)}.fc.up{transform:rotateY(180deg)}.fc,.fc *{touch-action:pan-y}
+.fc{width:min(100%,460px);height:min(56dvh,430px);position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.25,.5,1)}.fc.up{transform:rotateY(180deg)}.fc,.fc *{touch-action:pan-y}
 .fc>div{position:absolute;inset:0;border-radius:30px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:14px;overflow:auto}
 .fc .f{background:var(--c);color:var(--k);justify-content:space-between}.fc .f h2{font-size:clamp(30px,8vw,42px);overflow-wrap:break-word}.fc .f.q h2{font-size:27px}.fc .k{transform:rotateY(180deg);background:var(--soft);color:var(--ink);justify-content:center;font-size:21px;line-height:1.45}.fc .k p+p{font-size:17px;color:var(--mute)}
-.drag{width:100%;perspective:1400px;display:grid;place-items:center;will-change:transform}
-.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.gr button{border-radius:18px;min-height:64px;background:var(--soft);text-align:center;font-weight:700;font-size:16px;line-height:1.25;padding:6px 2px}.gr small{display:block;font-weight:500;font-size:13px;color:var(--mute)}.gr button:active{transform:scale(.95)}
+/* the deal animation fades, and a fade on .fc itself flattens it so the back never shows: keep it on .drag */
+.drag{width:100%;perspective:1400px;display:grid;place-items:center;will-change:transform;animation:deal .45s backwards cubic-bezier(.2,.9,.3,1)}
+.foot .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.gr button{border-radius:18px;min-height:64px;background:var(--soft);text-align:center;font-weight:700;font-size:16px;line-height:1.25;padding:6px 2px}.gr small{display:block;font-weight:500;font-size:13px;color:var(--mute)}.gr button:active{transform:scale(.95)}
 /* news, progress */
 .nw{border-radius:26px;padding:22px;background:var(--soft);display:grid;gap:14px}.nw h2{font-size:24px}.pl{background:var(--c);color:var(--k);border-radius:18px;padding:16px 18px}.pl strong,.rv strong{display:block;font:600 17px var(--hd);margin-bottom:3px}.tags{display:flex;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600}
 .meter{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;border-radius:6px;background:var(--c);width:var(--w);transform-origin:left;animation:grow .8s both cubic-bezier(.2,.9,.3,1)}

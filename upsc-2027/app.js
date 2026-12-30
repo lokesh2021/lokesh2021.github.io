@@ -28,7 +28,7 @@ const I = {
 };
 const ic = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 /* **bold** and [[term-id|words]] are the only markup lessons may use */
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, w) => D.cards[id] ? `<button type="button" class="kt" data-a="term" data-v="${id}">${w || id}</button>` : (w || id));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]([.,;:!?)’”]*)/g, (_, id, w, end) => D.cards[id] ? `<button type="button" class="kt" data-a="term" data-v="${id}"><span>${w || id}</span>${end}</button>` : (w || id) + end); /* the full stop sits inside, or it can wrap to a line of its own */
 const link = s => /^https:\/\//.test(s?.url || "") ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s?.name);
 let toastT; const toast = t => { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2600); };
 
